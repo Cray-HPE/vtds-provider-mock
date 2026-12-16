@@ -88,6 +88,18 @@ class SecretManager:
             )
         self.cache[name] = value
 
+    def application_metadata(self, name):
+        """Get the 'application_metadata' section of the named secret.
+
+        """
+        secret = self.secrets.get(name, None)
+        if secret is None:
+            raise ContextualError(
+                "attempt to get application metadata of unknown "
+                "secret '%s'" % name
+            )
+        return secret.get('application_metadata', {})
+
     def read(self, name):
         """Read the value of the named secret.
 

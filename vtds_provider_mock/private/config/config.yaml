@@ -22,6 +22,19 @@
 # OTHER DEALINGS IN THE SOFTWARE.
 #
 provider:
+  # The name of the mock system and the (mock) site services offered
+  # to the rest of the stack through the site configuration API. The
+  # layout matches the 'project' section of the GCP Provider.
+  project:
+    base_name: mock-system
+    site:
+      ntp:
+        AF_INET:
+        - hostname: mock-ntp
+          address: 10.255.255.253
+      dns:
+        AF_INET:
+        - address: 10.255.255.254
   blade_interconnects:
     mock_interconnect:
       network_name: mock-interconnect

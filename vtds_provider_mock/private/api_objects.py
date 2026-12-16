@@ -103,7 +103,9 @@ class VirtualBlades(VirtualBladesBase):
 
     def blade_ssh_key_paths(self, blade_class):
         secret_name = self.common.blade_ssh_key_secret(blade_class)
-        return self.common.ssh_key_paths(secret_name)
+        # The mock never creates SSH keys, so do not require that the
+        # key files exist.
+        return self.common.ssh_key_paths(secret_name, ignore_missing=True)
 
     def connect_blade(self, blade_class, instance, remote_port):
         return BladeConnection(

@@ -119,6 +119,64 @@ class Common:
         """
         return self.build_directory
 
+    def blade_application_metadata(self, blade_class):
+        """Get the 'application_metadata' section of a named blade
+        class.
+
+        """
+        blade = self.__get_blade(blade_class)
+        return blade.get('application_metadata', {})
+
+    def system_name(self):
+        """Get the system name used to create the cluster on the
+        provider. The mock takes it from 'project.base_name' (as the
+        GCP Provider does) and falls back to 'mock-system' if it is not
+        configured.
+
+        """
+        return self.config.get('project', {}).get('base_name', 'mock-system')
+
+    def site_ntp_servers(self, address_family='AF_INET'):
+        """Get the list of NTP servers offered by the (mock) site for
+        the specified address family from 'project.site.ntp'. Returns
+        an empty list if none are configured.
+
+        """
+        servers = (
+            self.config.get('project', {})
+            .get('site', {})
+            .get('ntp', {})
+            .get(address_family, [])
+        )
+        return [
+            {
+                'address_family': address_family,
+                'hostname': server.get('hostname', None),
+                'address': server.get('address', None)
+            }
+            for server in servers
+        ]
+
+    def site_dns_servers(self, address_family='AF_INET'):
+        """Get the list of DNS servers offered by the (mock) site for
+        the specified address family from 'project.site.dns'. Returns
+        an empty list if none are configured.
+
+        """
+        servers = (
+            self.config.get('project', {})
+            .get('site', {})
+            .get('dns', {})
+            .get(address_family, [])
+        )
+        return [
+            {
+                'address_family': address_family,
+                'address': server.get('address', None)
+            }
+            for server in servers
+        ]
+
     def blade_hostname(self, blade_class, instance):
         """Get the hostname of a given instance of the specified class
         of Virtual Blade.
